@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "description": "Requested URL." },
+      "final_url": { "type": "string", "description": "Final resolved URL after redirects." },
+      "ok": { "type": "boolean", "description": "Whether the page fetched successfully." },
+      "http_status": { "type": "integer", "description": "HTTP response status code." },
+      "load_time_ms": { "type": "integer", "description": "Fetch time in milliseconds." },
+      "title": { "type": "string", "description": "HTML document title." },
+      "meta_description": { "type": "string", "description": "Meta description." },
+      "canonical_url": { "type": "string", "description": "Canonical URL if present." },
+      "word_count": { "type": "integer", "description": "Extracted Markdown word count." },
+      "estimated_tokens": { "type": "integer", "description": "Estimated LLM tokens (~chars/4)." },
+      "chunk_count": { "type": "integer", "description": "Number of RAG text chunks." },
+      "markdown": { "type": "string", "description": "Clean LLM-ready Markdown." },
+      "chunks": { "type": "array", "description": "Overlapping RAG text chunks." },
+      "json_ld": { "type": "array", "description": "Parsed JSON-LD structured data blocks." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Markdown Pages Overview",
+      "transformation": {
+        "fields": ["url", "title", "word_count", "estimated_tokens", "http_status", "load_time_ms"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "title": { "label": "Title", "format": "text" },
+          "word_count": { "label": "Words", "format": "number" },
+          "estimated_tokens": { "label": "Est. Tokens", "format": "number" },
+          "http_status": { "label": "HTTP", "format": "number" },
+          "load_time_ms": { "label": "ms", "format": "number" }
+        }
+      }
+    }
+  }
+}
