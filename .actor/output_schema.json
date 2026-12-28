@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website-to-Markdown & RAG Crawler Output",
+  "description": "Clean LLM-ready Markdown pages, RAG chunks, metadata, and JSON-LD blocks.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Markdown Pages Dataset",
+      "description": "Dataset items containing clean Markdown, chunks, token counts, canonical URLs, and JSON-LD metadata.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
