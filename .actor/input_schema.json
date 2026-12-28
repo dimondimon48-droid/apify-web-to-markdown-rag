@@ -1,0 +1,92 @@
+{
+  "title": "Fast Website-to-Markdown & Sitemap RAG Crawler Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Crawl Mode",
+      "type": "string",
+      "description": "Choose urls to crawl explicit URLs or sitemap to auto-discover pages from a sitemap.xml or domain.",
+      "enum": ["urls", "sitemap"],
+      "enumTitles": ["Explicit URL List", "XML Sitemap Discovery"],
+      "default": "urls",
+      "editor": "select"
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "List of page URLs to convert to clean Markdown in urls mode.",
+      "default": ["https://apify.com"],
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "sitemapUrl": {
+      "title": "Sitemap URL or Domain",
+      "type": "string",
+      "description": "Root domain or sitemap.xml URL used in sitemap mode (e.g., https://example.com/sitemap.xml).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "maxPages": {
+      "title": "Max Pages",
+      "type": "integer",
+      "description": "Maximum number of pages to crawl per run (1-200).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "includeRegex": {
+      "title": "Include URL Regex (Optional)",
+      "type": "string",
+      "description": "Only crawl sitemap URLs matching this regular expression (e.g., /docs/|/blog/).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "excludeRegex": {
+      "title": "Exclude URL Regex (Optional)",
+      "type": "string",
+      "description": "Skip sitemap URLs matching this regular expression (e.g., /tag/|/author/).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "concurrency": {
+      "title": "Parallel Workers",
+      "type": "integer",
+      "description": "Number of pages fetched concurrently.",
+      "default": 6,
+      "minimum": 1,
+      "maximum": 15
+    },
+    "includeChunks": {
+      "title": "Include RAG Chunks",
+      "type": "boolean",
+      "description": "When enabled, splits Markdown into overlapping text chunks ready for vector databases.",
+      "default": true
+    },
+    "chunkSizeChars": {
+      "title": "Chunk Size (Characters)",
+      "type": "integer",
+      "description": "Target chunk size in characters when includeChunks is true.",
+      "default": 1500,
+      "minimum": 250,
+      "maximum": 8000
+    },
+    "chunkOverlapChars": {
+      "title": "Chunk Overlap (Characters)",
+      "type": "integer",
+      "description": "Overlap between adjacent RAG chunks in characters.",
+      "default": 150,
+      "minimum": 0,
+      "maximum": 4000
+    },
+    "maxMarkdownChars": {
+      "title": "Max Markdown Length Per Page",
+      "type": "integer",
+      "description": "Truncates extremely large pages beyond this character count.",
+      "default": 50000,
+      "minimum": 1000,
+      "maximum": 200000
+    }
+  },
+  "required": ["mode"]
+}
